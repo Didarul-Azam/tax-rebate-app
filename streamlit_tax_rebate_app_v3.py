@@ -89,7 +89,7 @@ OPTION_CAPS = {
 
 # A conservative working cap for the comparison section so the model stays
 # aligned with the rebate ceiling logic and does not overstate benefits.
-COMPARISON_STOCK_REBATE_CAP_ELIGIBLE_PRINCIPAL = 1_000_000.0
+COMPARISON_STOCK_REBATE_CAP_ELIGIBLE_PRINCIPAL = 1_000_000.0/0.15
 
 
 def money(x: float) -> str:
