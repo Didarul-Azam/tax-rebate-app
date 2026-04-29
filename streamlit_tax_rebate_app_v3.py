@@ -475,13 +475,19 @@ comparison_amount = st.number_input(
     help="Tax rebate is capped by the statutory eligible principal for each option; any amount above the cap still earns the expected return, but no extra rebate.",
 )
 
+# Eligible principal caps for rebate calculation
+stock_cap = 1_000_000.0 / 0.15   # principal needed to hit the absolute rebate cap of ৳10 lakh
+govt_cap = 500_000.0
+dps_cap = 120_000.0
+
 option_rows = [
-    ("Listed stock", stock_return, COMPARISON_STOCK_REBATE_CAP_ELIGIBLE_PRINCIPAL),
-    ("Government savings instrument", govt_return, 500_000.0),
-    ("DPS", dps_return, 120_000.0),
+    ("Listed stock", stock_return, stock_cap),
+    ("Government savings instrument", govt_return, govt_cap),
+    ("DPS", dps_return, dps_cap),
 ]
 
 cards = st.columns(4)
+
 for idx, (label, return_rate, cap) in enumerate(option_rows):
     eligible_principal = min(comparison_amount, cap)
     option_rebate = rebate_amount(taxable_income, eligible_principal)["rebate"]
